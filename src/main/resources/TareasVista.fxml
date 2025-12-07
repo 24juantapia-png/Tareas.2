@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.Tareas.TareasControlador"
+      spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0" promptText="Filtrar por estado"/>
+        <TextField fx:id="txtBuscarTitulo" promptText="Buscar por título" prefWidth="200.0" />
+        <Button fx:id="btnBuscar" text="Buscar" onAction="#onActionBtnBuscar" />
+        <Button fx:id="btnOrdenarPorTitulo" text="Ordenar por título" onAction="#onActionBtnOrdenarPorTitulo" />
+    </HBox>
+
+    <SplitPane dividerPositions="0.3" VBox.vgrow="ALWAYS">
+        <items>
+            <VBox spacing="5">
+                <Label text="Lista de Tareas">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <ListView fx:id="lstVwListaDeTareas" VBox.vgrow="ALWAYS" />
+            </VBox>
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Título:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtFldTitulo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Descripción:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtArDescripcion" prefRowCount="5" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <CheckBox fx:id="chkBxRealizada" text="Realizada" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10">
+                    <Button fx:id="btnNuevaTarea" text="Nueva Tarea" onAction="#onActionBtnNuevaTarea"/>
+                    <Button fx:id="btnModificar" text="Modificar" onAction="#onActionBtnModificar"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#onActionBtnEliminar"/>
+                    <Button fx:id="btnGuardar" text="Guardar" onAction="#onActionBtnGuardar"/>
+                    <Button fx:id="btnSalir" text="Salir" onAction="#onActionBtnSalir"/>
+                </HBox>
+            </VBox>
+        </items>
+    </SplitPane>
+</VBox>
